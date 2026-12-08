@@ -1,0 +1,74 @@
+﻿<Window x:Class="WindowsCostumizeWizard.Windowinfo.WindowInfoFolderWim"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WindowsCostumizeWizard.Windowinfo"
+        mc:Ignorable="d" WindowStyle="None" AllowsTransparency="True" Icon="/Resources/repair.ico"
+        Background="Transparent" ResizeMode="NoResize" ShowInTaskbar="True"
+        SizeToContent="WidthAndHeight" WindowStartupLocation="CenterOwner">
+
+    <Border Background="{DynamicResource WI_BorderBackground}"
+            BorderBrush="{DynamicResource WI_BorderBrush}"
+            BorderThickness="1" CornerRadius="10"
+            Padding="15" Opacity="0.9" MinWidth="450"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="{DynamicResource Text_TitleInfoWindowAttention}"
+                       Foreground="{DynamicResource GlobalTitleForeground0}"
+                       FontSize="16"
+                       VerticalAlignment="Center"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center" FontWeight="Bold"/>
+            
+            <Grid Grid.Row="1" Margin="0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Source="/Resources/Images/attention.png" Margin="0,0,10,0"/>
+
+                <TextBlock Text="{Binding InfoText}" FontSize="14"
+                           Foreground="{DynamicResource GlobalTitleForeground1}"
+                           VerticalAlignment="Center" FontWeight="Bold"
+                           HorizontalAlignment="Center" Grid.Column="1"/>
+           </Grid>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Button Style="{DynamicResource GlobalActionButtonStyle}"
+                        Content="{DynamicResource Content_CloseProgram}"
+                        Width="Auto"
+                        Click="CloseWindow_Click" />
+
+                <Button x:Name="btnOpen"
+                        Style="{DynamicResource GlobalActionButtonStyle}"
+                        Content="{DynamicResource Content_OpenProgram}"
+                        Grid.Column="1" Margin="5,0"
+                        Width="Auto"
+                        IsEnabled="False"
+                        Click="OpenProgram_Click"/>
+
+                <Button x:Name="btnCheck"
+                        Style="{DynamicResource GlobalActionButtonStyle}"
+                        Content="{DynamicResource Content_ImageCheck}"
+                        Grid.Column="2" IsEnabled="False"
+                        Width="Auto"
+                        Click="ImageCheck_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

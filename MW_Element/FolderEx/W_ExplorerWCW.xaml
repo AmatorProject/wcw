@@ -1,0 +1,391 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WindowsCostumizeWizard.MW_Element.FolderEx"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" x:Class="WindowsCostumizeWizard.MW_Element.FolderEx.W_ExplorerWCW"
+        WindowStyle="None" AllowsTransparency="True" Icon="/Resources/folder.ico"
+        ResizeMode="CanResize" MinWidth="600" MinHeight="300">
+
+    <Window.Resources>
+        <!-- Диски плитками -->
+        <DataTemplate x:Key="DriveTileTemplate">
+            <Border Width="300"
+                    Height="70"
+                    Background="Transparent"
+                    CornerRadius="4">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Іконка диска -->
+                    <Image Source="{Binding Icon}"
+                           Width="48" Height="48"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Назва диска -->
+                        <TextBlock Text="{Binding Name}"
+                                   Foreground="{DynamicResource GlobalTitleForeground1}"
+                                   FontSize="14"
+                                   TextTrimming="CharacterEllipsis"/>
+
+                        <!-- Прогрес використаного місця -->
+                        <ProgressBar Grid.Row="1"
+                                     Minimum="0"
+                                     Maximum="100"
+                                     Value="{Binding UsedPercent}"
+                                     Height="10"
+                                     Background="{DynamicResource aaDiskBackground}"
+                                     BorderBrush="{DynamicResource aaDiskSize}"
+                                     Foreground="{DynamicResource aaDiskSize}"/>
+
+                        <!-- Вільне / загальне місце -->
+                        <TextBlock Grid.Row="2"
+                                   Text="{Binding SpaceText}"
+                                   Foreground="{DynamicResource GlobalTitleForeground1}"
+                                   Opacity="0.7"
+                                   FontSize="11"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- Папки списком -->
+        <DataTemplate x:Key="FolderListTemplate">
+            <StackPanel Orientation="Horizontal">
+
+                <Image Source="{Binding Icon}"
+                       Width="16" Height="16"
+                       Margin="0,0,5,0"/>
+
+                <TextBlock Text="{Binding Name}"
+                           Foreground="{DynamicResource GlobalTitleForeground1}"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- Панель плиток -->
+        <ItemsPanelTemplate x:Key="DriveItemsPanel">
+            <WrapPanel Orientation="Horizontal"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Top"/>
+        </ItemsPanelTemplate>
+
+        <ItemsPanelTemplate x:Key="FolderColumnsPanel">
+            <local:FolderColumnsPanel/>
+        </ItemsPanelTemplate>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource GlobalBorderBackground1}"
+            BorderBrush="{DynamicResource GlobalBorderBrush0}"
+            BorderThickness="1">
+
+        <Grid x:Name="GridGlobalMW"
+              Background="{DynamicResource GridGlobalMWBg}"
+              Margin="5">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <Border x:Name="TitleMW"
+                    Padding="5"
+                    Background="{DynamicResource GlobalBorderBackground2}"
+                    BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                    BorderThickness="1"
+                    MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Image Source="{DynamicResource AppIconFolder}"
+                           Width="16"/>
+
+                    <TextBlock Text="{DynamicResource txt_FolderTitle}"
+                               Foreground="{DynamicResource GlobalTitleForeground0}"
+                               Margin="5,0"
+                               Grid.Column="1"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"/>
+
+                    <!-- M.M.C -->
+                    <StackPanel Orientation="Horizontal"
+                                Grid.Column="2">
+
+                        <Button Style="{DynamicResource GlobalActionButtonStyleC}"
+                                Content="─"
+                                BorderThickness="1"
+                                Click="Minimize_Click"/>
+
+                        <Button Style="{DynamicResource GlobalActionButtonStyleC}"
+                                Content="❐"
+                                BorderThickness="1"
+                                Margin="5,0"
+                                Click="Maximize_Click"/>
+
+                        <Button Style="{DynamicResource GlobalActionButtonStyleC}"
+                                Content="❌"
+                                FontSize="8"
+                                BorderThickness="1"
+                                Click="Close_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Основна область -->
+            <Border x:Name="AllResult"
+                    Padding="5"
+                    Grid.Row="1"
+                    Margin="0,5,0,0"
+                    Background="{DynamicResource GlobalBorderBackground2}"
+                    BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                    BorderThickness="1">
+
+                <Grid x:Name="All">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Верхня панель -->
+                    <Grid x:Name="Button">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Додому -->
+                        <Button Style="{DynamicResource GlobalActionButtonStyle}"
+                                Content="{DynamicResource cont_Home}"
+                                Width="100"
+                                BorderThickness="1"
+                                Click="Home_Click"/>
+
+                        <!-- Назад -->
+                        <Button x:Name="btnBack"
+                                Style="{DynamicResource GlobalActionButtonStyle}"
+                                Content="{DynamicResource cont_Back}"
+                                Margin="5,0"
+                                Grid.Column="2" Width="100"
+                                BorderThickness="1"
+                                IsEnabled="False"
+                                Click="Back_Click"/>
+
+                        <!-- Оновити -->
+                        <Button Style="{DynamicResource GlobalActionButtonStyle}"
+                                Content="{DynamicResource cont_Update}"
+                                Margin="0,0,5,0"
+                                Grid.Column="4" Width="100"
+                                BorderThickness="1"
+                                Click="Update_Click"/>
+
+                        <!-- Адреса -->
+                        <Border BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                                BorderThickness="1"
+                                Background="{DynamicResource GlobalBorderBackground4}"
+                                Grid.Column="5" Padding="5,3">
+
+                            <TextBlock x:Name="AddressFolder"
+                                       Foreground="{DynamicResource GlobalTitleForeground1}"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Stretch"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- Список -->
+                    <Border Background="{DynamicResource GlobalBorderBackground2}"
+                            BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                            BorderThickness="1"
+                            Grid.Row="1"
+                            Margin="0,5">
+
+                        <Grid Background="{DynamicResource GlobalBorderBackground0}">
+                            <Grid.ColumnDefinitions>
+                                <!-- Ліва панель -->
+                                <ColumnDefinition Width="100" MinWidth="180"/>
+                                <!-- Роздільник -->
+                                <ColumnDefinition Width="5"/>
+                                <!-- Основний переглядач -->
+                                <ColumnDefinition Width="*" MinWidth="150"/>
+                            </Grid.ColumnDefinitions>
+
+
+                            <!-- ===================================================== -->
+                            <!-- LEFT: This PC + диски -->
+                            <!-- ===================================================== -->
+
+                            <Border Background="Transparent"
+                                    BorderThickness="0,0,1,0"
+                                    BorderBrush="{DynamicResource GlobalBorderBrush1}">
+
+                                <ListView x:Name="ListDisk"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          HorizontalContentAlignment="Stretch"
+                                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                          SelectionChanged="ListDisk_SelectionChanged">
+
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="{x:Type ListViewItem}">
+                                            <Setter Property="HorizontalContentAlignment"
+                                                    Value="Stretch"/>
+
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsThisPC}"
+                                                             Value="True">
+
+                                                    <Setter Property="BorderBrush"
+                                                            Value="{DynamicResource GlobalBorderBrush1}"/>
+
+                                                    <Setter Property="BorderThickness"
+                                                            Value="0,0,0,1"/>
+
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Height="28">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="40"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <Image Source="{Binding Icon}"
+                                                       Width="28"
+                                                       Height="28"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding Name}"
+                                                           Foreground="{DynamicResource GlobalTitleForeground1}"
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </Border>
+
+                            <!-- ===================================================== -->
+                            <!-- RESIZER -->
+                            <!-- ===================================================== -->
+
+                            <GridSplitter Grid.Column="1"
+                                          Width="5"
+                                          HorizontalAlignment="Stretch"
+                                          VerticalAlignment="Stretch"
+                                          Background="Transparent"
+                                          ResizeDirection="Columns"
+                                          ResizeBehavior="PreviousAndNext"
+                                          ShowsPreview="False"
+                                          Cursor="SizeWE"/>
+
+                            <!-- ===================================================== -->
+                            <!-- RIGHT: Основний список -->
+                            <!-- ===================================================== -->
+
+                            <ListView x:Name="List"
+                                      Grid.Column="2"
+                                      Background="Transparent"
+                                      BorderThickness="0"
+                                      HorizontalContentAlignment="Stretch"
+                                      VerticalContentAlignment="Top"
+                                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                      ScrollViewer.CanContentScroll="False"
+                                      MouseDoubleClick="List_MouseDoubleClick" d:ItemsSource="{d:SampleData ItemCount=5}">
+
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal"
+                                                    Margin="2">
+
+                                            <Image Source="{Binding Icon}"
+                                                   Width="16"
+                                                   Height="16"
+                                                   Margin="2,0,6,0"/>
+
+                                            <TextBlock Text="{Binding Name}"
+                                                       Foreground="{DynamicResource GlobalTitleForeground1}"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Grid>
+                    </Border>
+
+                    <!-- Нижня панель -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Додаткова адреса -->
+                        <TextBlock x:Name="ContentQuantity"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource GlobalTitleForeground1}"/>
+
+                        <Border Width="1" Background="{DynamicResource GlobalBorderBrush0}"
+                                Grid.Column="1" Margin="5,0"/>
+
+                        <TextBlock x:Name="StatusSystem"
+                                   Grid.Column="2"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource GlobalTitleForeground1}"/>
+
+                        <!-- Вибрати -->
+                        <Button x:Name="btnSelect"
+                                Style="{DynamicResource GlobalActionButtonStyle}"
+                                Content="{DynamicResource cont_Select}"
+                                Width="200"
+                                IsEnabled="False"
+                                BorderThickness="1"
+                                Grid.Column="3"
+                                Margin="5,0"
+                                Click="Select_Click"/>
+
+                        <!-- Скасувати -->
+                        <Button Style="{DynamicResource GlobalActionButtonStyle}"
+                                Content="{DynamicResource cont_Concel}"
+                                BorderThickness="1"
+                                Width="200"
+                                Grid.Column="4"
+                                Click="Close_Click"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

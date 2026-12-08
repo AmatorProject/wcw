@@ -1,0 +1,419 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- App C# -->
+    <sys:String x:Key="Text_UpdateProgramRunning">wcw_update is running; you must complete the update or close the program.</sys:String>
+    <sys:String x:Key="Text_WcwUpdate">Warning</sys:String>
+    <sys:String x:Key="Text_NoCopyStartProgram">The program is already running.</sys:String>
+    <sys:String x:Key="NameWCW">Windows Customize Wizard</sys:String>
+    <sys:String x:Key="txt_NotEnoughSpace">Not enough free disk space. Required: {0} Available: {1} GB</sys:String>
+    <sys:String x:Key="txt_NoVerified">The image failed verification.\nYou must fix or unmount the image manually.</sys:String>
+    <sys:String x:Key="txt_ImageInstall">(InstallWIM) image mounte.d</sys:String>
+    <sys:String x:Key="txt_ImageBoot">(BootWIM) image mounted.</sys:String>
+    <sys:String x:Key="Text_DataInfo">
+        Mounted image conflict\n\n
+        Data or images detected in the program's working folders\n
+        To ensure proper operation, only one instance should remain.\n
+        Unmount using the repair tool or manually.
+    </sys:String>
+    <sys:String x:Key="Text_NoMV">MountValidation.exe not found.</sys:String>
+    <sys:String x:Key="Text_TwoInstall">Both install.wim and install.esd have been detected. The program will now exit.</sys:String>
+    <!-- End -->
+
+    <!-- FolderExplorer XAML -->
+    <sys:String x:Key="txt_FolderTitle">Select Folder</sys:String>
+    <sys:String x:Key="cont_Home">⌂ Home</sys:String>
+    <sys:String x:Key="cont_Back">❮ Back</sys:String>
+    <sys:String x:Key="cont_Update">↻ Refresh</sys:String>
+    <sys:String x:Key="cont_Select">Select</sys:String>
+    <sys:String x:Key="cont_Concel">Cancel</sys:String>
+    <sys:String x:Key="txt_NoAuditSize">Could not check available disk space.</sys:String>
+    <!-- End -->
+
+    <!-- FolderExplorer C# -->
+    <sys:String x:Key="txt_NoSelectFolder">(no folder selected)</sys:String>
+    <sys:String x:Key="txt_ErrorExplorer">Explorer Error</sys:String>
+    <sys:String x:Key="txt_NoAccessFolder">No access to this folder.</sys:String>
+    <sys:String x:Key="txt_mbExplorer">Explorer</sys:String>
+    <sys:String x:Key="txt_SystemDisk">System disk. Not recommended.</sys:String>
+    <sys:String x:Key="txt_SystemDisk2">Disk may be a system disk. Not recommended.</sys:String>
+    <sys:String x:Key="txt_AvailableDisk">Available.</sys:String>
+    <sys:String x:Key="txt_FolderEmpty">Folder is empty.</sys:String>
+    <sys:String x:Key="txt_Folder">Folder:</sys:String>
+    <sys:String x:Key="txt_InfoDate">free from</sys:String>
+    <!-- End -->
+
+    <!-- Start MainWindow -->
+    <sys:String x:Key="Link_SiteProject">Project Page</sys:String>
+    <sys:String x:Key="Link_UpdateProgram">Download package</sys:String>
+    <sys:String x:Key="Content_UpdateInfoClose">Close</sys:String>
+    <sys:String x:Key="Text_UpdateShow">Don't show anymore</sys:String>
+    <sys:String x:Key="Text_UpdateA">A new version of the program is available</sys:String>
+    <sys:String x:Key="txt_NewUpdate">Update Available. Version:</sys:String>
+    <sys:String x:Key="txt_NoUpdate">Update Not Required</sys:String>
+    <sys:String x:Key="txt_NoJson">Application update not working</sys:String>
+    <sys:String x:Key="txt_NoJsonRead">Error reading wcw_update.json</sys:String>
+    <sys:String x:Key="Cont_CloseUpdate">Close</sys:String>
+    <sys:String x:Key="Text_Validation">Image Validation and Recovery</sys:String>
+    <sys:String x:Key="Content_FProg">📁 WCW folder</sys:String>
+    <sys:String x:Key="Content_Sett">⚙ Settings</sys:String>
+    <sys:String x:Key="Content_Help">❓ Help</sys:String>
+    <sys:String x:Key="Content_About">ℹ About</sys:String>
+    <sys:String x:Key="Content_CloseProgram">❌ Close</sys:String>
+    <sys:String x:Key="Content_OpenProgram">▶️ Continue</sys:String>
+    <sys:String x:Key="Content_ImageCheck">🛠️ Repair</sys:String>
+    <sys:String x:Key="Text_FolderWimWindow">The InstallWIM folder is not empty.\nThe application will be terminated.</sys:String>
+    <sys:String x:Key="Text_TitleInfoWindowAttention">WARNING!</sys:String>
+    <sys:String x:Key="Text_StartInfoFolder">At least 40 GB of free space is required to work with images!</sys:String>
+    <sys:String x:Key="Text_Language">Українська</sys:String>
+    <!-- End -->
+
+    <!-- About Help -->
+    <sys:String x:Key="Text_TitleAbout">About</sys:String>
+    <sys:String x:Key="Text_About">Program text</sys:String>
+    <sys:String x:Key="Text_TitleHelp">Help</sys:String>
+    <sys:String x:Key="Text_Help">Help text</sys:String>
+    <sys:String x:Key="Text_Version">Version program:</sys:String>
+    <sys:String x:Key="Text_UpdateStatus">Check for updates program</sys:String>
+    <sys:String x:Key="Content_btnOn">✔ On</sys:String>
+    <sys:String x:Key="Content_btnOff">❌ Off</sys:String>
+    <!-- End -->
+
+    <!-- SettingsWCW -->
+    <sys:String x:Key="Settings0">Language:</sys:String>
+    <sys:String x:Key="Settings1">Theme:</sys:String>
+    <sys:String x:Key="Settings2">Size:</sys:String>
+    <sys:String x:Key="SettingsLanguageNone">(none)</sys:String>
+    <sys:String x:Key="SettingsLanguageUA">Ukraine</sys:String>
+    <sys:String x:Key="SettingsLanguageEN">English</sys:String>
+    <sys:String x:Key="SettingsThemesNone">(no select)</sys:String>
+    <sys:String x:Key="SettingsThemesDark">Dark</sys:String>
+    <sys:String x:Key="SettingsThemeslight">Light</sys:String>
+    <!-- End -->
+
+    <!-- MainWindow -->
+    <sys:String x:Key="AppTitle">Windows Costumize Wizard</sys:String>
+    <sys:String x:Key="SettingsTitle">Settings</sys:String>
+    <!-- End -->
+
+    <!-- UC_ISO -->
+    <sys:String x:Key="Content_OpenFolderIsoDisk">📂 Disk .iso</sys:String>
+    <sys:String x:Key="Content_OpenFolderIsoCopy">📂 Copy .iso</sys:String>
+    <sys:String x:Key="Text_ISOImage">ISO Image</sys:String>
+    <sys:String x:Key="Text_BlockUnmount">unmount ISO...</sys:String>
+    <sys:String x:Key="Text_BlockMount">mount ISO...</sys:String>
+    <sys:String x:Key="Text_WimNotFoundMessage">The file install.wim / install.esd was not found.\nThe image is partially unpacked or has a non-standard structure.</sys:String>
+    <sys:String x:Key="Text_WimNotFoundTitle">WARNING</sys:String>
+    <sys:String x:Key="Text_DetectESD">Image install.esd detected.\nConversion required</sys:String>
+
+    <!-- Кнопки -->
+    <sys:String x:Key="Content_OpenISO">🎯 Select image windows.iso</sys:String>
+    <sys:String x:Key="Content_DismountISO">⏏️ Unmount image .iso</sys:String>
+    <sys:String x:Key="Text_ISODisk">Image ISO</sys:String>
+
+    <!-- Кнопки -->
+    <sys:String x:Key="Content_Copy">📄 Copy image</sys:String>
+    <sys:String x:Key="Content_Delete">🗑️ Delete image</sys:String>
+    <!-- End -->
+
+    <!-- UC_DeleteIndex -->
+    <sys:String x:Key="Text_EditIndex">Edit index</sys:String>
+    <sys:String x:Key="Text_EditIndexStatus">Status index</sys:String>
+    <sys:String x:Key="Text_Index">Index:</sys:String>
+    <sys:String x:Key="Content_InfoWim">ℹ install.wim/esd</sys:String>
+    <sys:String x:Key="Content_InfoWimDetail">ℹ Editorial details</sys:String>
+    <sys:String x:Key="Text_InfoDetail">Details</sys:String>
+    <sys:String x:Key="Text_TitleImage">Image:</sys:String>
+    <sys:String x:Key="Text_TitleImageWimInfo">Image details install</sys:String>
+    <sys:String x:Key="Content_CleanListIndex">🧹 Clear details</sys:String>
+    <sys:String x:Key="Text_WLStatus">Status Wimlib</sys:String>
+    <sys:String x:Key="Text_DICStatus0">Wimlib is present</sys:String>
+    <sys:String x:Key="Text_StatusOptimize0">Optimize:</sys:String>
+    <sys:String x:Key="Text_StatusOptimize1">(not done)</sys:String>
+    <sys:String x:Key="Text_NoImage">(no image)</sys:String>
+    <sys:String x:Key="Text_LoadErrorIndex">Error loading WIM indexes:</sys:String>
+    <sys:String x:Key="Text_NoDeleteIndex">Cannot delete - only one revision left.</sys:String>
+    <sys:String x:Key="Text_NoSelectIndex">Please select a revision to delete.</sys:String>
+    <sys:String x:Key="Text_ErrorDeleteIndex">Error deleting revision:</sys:String>
+    <sys:String x:Key="Text_ErrorWimlibInfo">File or wimlib not found!</sys:String>
+
+    <!-- Кнопки -->
+    <sys:String x:Key="Content_IndexUpdate">♻️ Update</sys:String>
+    <sys:String x:Key="Content_ConvertWIM">🔀 Conversion</sys:String>
+    <sys:String x:Key="Content_DeleteIndex">🗑️</sys:String>
+    <sys:String x:Key="Content_Opz">🚀 Optimize *wimlib</sys:String>
+    <!-- End -->
+
+    <!-- UC_WIM -->
+    <sys:String x:Key="Content_OpenFolderInstallWim">📂</sys:String>
+    <sys:String x:Key="Text_TitleWIM">WIM Image</sys:String>
+    <sys:String x:Key="Text_WINIndex">Index:</sys:String>
+    <sys:String x:Key="Text_Optimize">Optimize</sys:String>
+    <sys:String x:Key="Text_EndInfo0">Mounting complete</sys:String>
+    <sys:String x:Key="Text_EndInfo1">Result</sys:String>
+    <sys:String x:Key="Content_EndCloseInfo">❌ Close</sys:String>
+    <sys:String x:Key="Text_UnmountCommit">✔ Unbount(commit)</sys:String>
+    <sys:String x:Key="Text_UnmountDiscard">🚫 Unmount(discard)</sys:String>
+    <sys:String x:Key="Text_СComplete">Cleanup complete</sys:String>
+    <sys:String x:Key="Text_CFailed">Cleanup failed</sys:String>
+    <sys:String x:Key="Content_CreateIso">🛠️ Create image iso *oscdimg</sys:String>
+    <sys:String x:Key="Content_InfoOscdimg">ℹ oscdimg</sys:String>
+    <sys:String x:Key="Text_NotOscdimg">oscdimg.exe not found</sys:String>
+    <sys:String x:Key="Text_ErrorInstallWIM">InstallWIM path not set or does not exist.</sys:String>
+    <sys:String x:Key="Text_TitleCII">Create iso</sys:String>
+    <sys:String x:Key="Text_TitleInfoISOStart">Folder image:</sys:String>
+    <sys:String x:Key="Text_TitleInfoISOEnd">Folder ISO:</sys:String>
+    <sys:String x:Key="Content_CreateII">✨ Create</sys:String>
+    <sys:String x:Key="Text_ValidInstallWim">The image is a test image or contains no data.\nOffline functionality is unavailable.</sys:String>
+    <sys:String x:Key="Text_NotInstallError">InstallWIM path not set or does not exist.</sys:String>
+    <sys:String x:Key="Text_ErrorAboutMontedImage">Error verifying the mounted image.</sys:String>
+
+    <!-- Mount Wim -->
+    <sys:String x:Key="Text_NoInstallWim">(no mounted)</sys:String>
+    <sys:String x:Key="Text_BlockInstallWim">MOUNTED WIM...</sys:String>
+    <sys:String x:Key="Text_BlockUnmountWim">UNMOUNTED WIM...</sys:String>
+
+    <!-- Кнопки -->
+    <sys:String x:Key="Content_MountIndex">📀 Mount</sys:String>
+    <sys:String x:Key="Content_UnmountDiscard">❌ Cancel</sys:String>
+    <sys:String x:Key="Content_UnmountCommit">💾 Save</sys:String>
+    <sys:String x:Key="Content_CleanupInstallWim">🧹 Cleanup Image</sys:String>
+    <sys:String x:Key="Content_IntegrityWim">🛡️ Image Integrity</sys:String>
+    <!-- End -->
+
+    <!-- UC_Advanse -->
+    <sys:String x:Key="Text_TitleUtil">Advanced</sys:String>
+    <sys:String x:Key="Text_DriversBackup">Driver backup</sys:String>
+    <sys:String x:Key="Content_UButton2">📦 Collect</sys:String>
+    <sys:String x:Key="Content_UButton3">➕ Add drivers to system</sys:String>
+    <sys:String x:Key="Content_UButton5">➕ Add drivers to image</sys:String>
+    <sys:String x:Key="Content_UButton4">➕ Add/Delete programs</sys:String>
+    <sys:String x:Key="Text_CreateWim">Capture system image</sys:String>
+    <sys:String x:Key="Text_DriversNoInfo">(none)</sys:String>
+    <sys:String x:Key="Text_SelectFolderCreateWim">📂 Select</sys:String>
+    <sys:String x:Key="Text_SelFolderCreateWIM">Select a location to create instsll.wim</sys:String>
+    <sys:String x:Key="Text_Warning">❗The system is not used when creating the image.❗</sys:String>
+    <sys:String x:Key="Text_WarningPC">❗Do not turn off the PC while creating the image.❗</sys:String>
+    <sys:String x:Key="Text_WarningSystem">Local system is not available for capture.</sys:String>
+    <sys:String x:Key="Text_WarningLocalSystem">How to capture an image in recovery mode.</sys:String>
+    <sys:String x:Key="Text_WimlibCreate">"wimlib" captures online images, as well as in offline modes.</sys:String>
+    <sys:String x:Key="Text_DRH">🛠️ Repair System Image</sys:String>
+    <sys:String x:Key="Text_DCI">🧹 Clean Up System</sys:String>
+    <!-- End -->
+
+    <!-- W_TPM_Bypass -->
+    <sys:String x:Key="Content_BootMount">📀 Mount boot.wim</sys:String>
+    <sys:String x:Key="Content_BootUnmount">⏏️ Unmount boot.wim</sys:String>
+    <sys:String x:Key="Content_BootTpmAdd">🛡️ Add bypass</sys:String>
+    <sys:String x:Key="Content_CheckTpm">🛡️ Bypass check</sys:String>
+    <sys:String x:Key="Text_Win10Info">Windows 10 does not require a TPM bypass.</sys:String>
+    <sys:String x:Key="Text_Win11Info">TPM Bypass does not guarantee bypassing\nWindows 11 requirements.</sys:String>
+    <sys:String x:Key="Text_WinUnknownInfo">Invalid or corrupted install.wim.</sys:String>
+    <sys:String x:Key="Text_TpmJurnal">Failed to delete the log file:</sys:String>
+    <!-- End -->
+
+    <!-- WIMLIB Window -->
+    <sys:String x:Key="Text_TitleCreateWimWimlib">Creating a System Image Using (wimlib)</sys:String>
+    <sys:String x:Key="Text_Sustems">systems</sys:String>
+    <sys:String x:Key="Text_Discs">disks</sys:String>
+    <sys:String x:Key="Text_NameIndex">SPECIFY THE EDITION NAME FOR THE "install.wim" IMAGE:</sys:String>
+    <sys:String x:Key="Content_CreateWim">💾 Create Image</sys:String>
+    <sys:String x:Key="Content_CreateWimLocal">💾 Local Image</sys:String>
+    <sys:String x:Key="Text_BlockWindowDisk">READING DISKS...</sys:String>
+    <sys:String x:Key="Text_ErrorLoadingDisk">Loading error</sys:String>
+    <sys:String x:Key="Content_ConsoleStop">❌ Stop</sys:String>
+    <sys:String x:Key="Content_CopyBat">💾 Copy BAT</sys:String>
+    <sys:String x:Key="Text_Compress">Compress</sys:String>
+    <sys:String x:Key="Content_WinRE">🛠️ Start WinRE</sys:String>
+    <sys:String x:Key="Text_Wim1">Wim info</sys:String>
+    <sys:String x:Key="Text_Wim2">From where__</sys:String>
+    <sys:String x:Key="Text_Wim3">Editorial__</sys:String>
+    <sys:String x:Key="Text_Wim4">To where__</sys:String>
+    <sys:String x:Key="Text_ErrorNameEdition">Windows edition name is required</sys:String>
+    <sys:String x:Key="Text_ErrorRuntime">Runtime error:</sys:String>
+    <sys:String x:Key="Text_InfoCopyBat">Created bs_ua.bat bs_en.bat on:</sys:String>
+    <sys:String x:Key="Text_ErrorCopyBat">Error copying files!</sys:String>
+    <sys:String x:Key="Text_Error0">Error:</sys:String>
+    <sys:String x:Key="Text_InfoWinRE">Failed to prepare WinRE startup.\n\nYou need to use a bootable flash drive\nor perform a manual restart into WinRE.</sys:String>
+    <sys:String x:Key="Text_Free">free:</sys:String>
+    <sys:String x:Key="Text_InfoNoSeparateVolume">Capture is not available when only a single disk or partition is present; a separate disk or partition is required for capture.</sys:String>
+    <!-- End -->
+
+    <!-- Window Scan -->
+    <sys:String x:Key="RB_Scan0">Quick check</sys:String>
+    <sys:String x:Key="RB_Scan1">Full check (takes a long time)</sys:String>
+    <sys:String x:Key="Content_Scan">Start</sys:String>
+    <sys:String x:Key="Text_Cleanup">Cleaning Component Store...</sys:String>
+    <sys:String x:Key="Text_TitleCleanup">Integrity check</sys:String>
+    <!-- End -->
+
+    <!--  MainWindow Features -->
+    <sys:String x:Key="Content_MWButton0">Local system</sys:String>
+    <sys:String x:Key="Content_MWButton1">Mount offline image</sys:String>
+    <sys:String x:Key="Content_MWButton2">Features</sys:String>
+    <sys:String x:Key="Content_MWButton3">Packages</sys:String>
+    <sys:String x:Key="Content_MWButton4">Appx</sys:String>
+    <sys:String x:Key="Text_FeaturesEnabled">Enabled:</sys:String>
+    <sys:String x:Key="Text_FeaturesDisabled">Disabled:</sys:String>
+    <sys:String x:Key="Text_FeaturesOther">Other:</sys:String>
+    <sys:String x:Key="Text_FeaturesAll">All:</sys:String>
+    <sys:String x:Key="Content_FeaturesButton0">Update</sys:String>
+    <sys:String x:Key="Content_FeaturesButton1">Turn off</sys:String>
+    <sys:String x:Key="Content_FeaturesButton2">Turn on</sys:String>
+    <sys:String x:Key="Content_Sel">+ Select</sys:String>
+
+    <!-- Load Features -->
+    <sys:String x:Key="Text_BlockLoadFeatures">loading features...</sys:String>
+    <sys:String x:Key="Text_LoadFeatures">Features</sys:String>
+    <sys:String x:Key="Text_BlockLoadPackages">loading packages...</sys:String>
+    <sys:String x:Key="Text_LoadPackages">Packages</sys:String>
+    <sys:String x:Key="Text_BlockLoadAppx">Loading application...</sys:String>
+    <sys:String x:Key="Text_LoadAppx">Applications</sys:String>
+    <!-- End -->
+
+    <!-- Packages/Appx -->
+    <sys:String x:Key="Text_TextAll">All:</sys:String>
+    <sys:String x:Key="Content_PA_Button0">Update</sys:String>
+    <sys:String x:Key="Content_PA_Button1">Delete</sys:String>
+    <sys:String x:Key="Content_SelectAll">Selected all</sys:String>
+    <sys:String x:Key="Text_ErrorLoadListFeatures">Error retrieving component lis.</sys:String>
+    <sys:String x:Key="Text_ErrorLoadListTree">Error loading tree.</sys:String>
+    <sys:String x:Key="Text_RestartPC">YOU NEED TO RELOAD YOUR PC!</sys:String>
+    <sys:String x:Key="Text_OfflineFeatureUpdated">WINDOWS IMAGE UPDATED!</sys:String>
+    <sys:String x:Key="Content_ShowName">Show full title</sys:String>
+    <sys:String x:Key="Text_LoadErrorOnlinePackages">Error Loading Online Packages.</sys:String>
+    <sys:String x:Key="Text_LoadErrorOnlineAppx">Error Loading Local Appx.</sys:String>
+
+    <!-- Window NetFx3-->
+    <sys:String x:Key="Text_SelectFxMethodS">Normal enable via dism. Network required.</sys:String>
+    <sys:String x:Key="Text_SelectFxMethodM">Via dism with cab selection. Offline mode.</sys:String>
+    <sys:String x:Key="Text_TitleNetFX">NetFx3 enable method</sys:String>
+    <sys:String x:Key="Text_btnS">Standard</sys:String>
+    <sys:String x:Key="Text_btnM">Manual</sys:String>
+    <sys:String x:Key="Content_btnS">Standard</sys:String>
+    <sys:String x:Key="Content_btnM">Manual</sys:String>
+
+    <sys:String x:Key="Text_InfoSelectFile">The cab file must match the system image in sources\sxs iso image!</sys:String>
+    <sys:String x:Key="Text_NoSelect">(not selected)</sys:String>
+    <sys:String x:Key="Content_SelectFileCab">📂 Select</sys:String>
+    <sys:String x:Key="Content_InsallFileCab">➕ Add</sys:String>
+    <sys:String x:Key="Content_CloseWindow">❌ Close</sys:String>
+    <!-- End -->
+
+    <!-- Block Window Progres -->
+    <sys:String x:Key="Text_MountedBlock">Mounted image</sys:String>
+    <sys:String x:Key="Text_BlockGetDrivers">DRIVERS BACKUP...</sys:String>
+    <!-- End -->
+
+    <!-- ConverterTitle -->
+    <sys:String x:Key="ConverterTitle">Converter</sys:String>
+    <sys:String x:Key="Text_ErrorConvertImage">Conversion failed!</sys:String>
+    <sys:String x:Key="Text_ErrorStartProcess">Process launch error:</sys:String>
+    <sys:String x:Key="Text_StatusImageInstall0">Image install.wim</sys:String>
+    <sys:String x:Key="Text_StatusImageInstall1">Image install.esd</sys:String>
+    <sys:String x:Key="Text_ConvertEsd">Convert > esd</sys:String>
+    <sys:String x:Key="Text_ConvertWim">Convert > wim</sys:String>
+    <sys:String x:Key="Text_NoInstall">install.wim/install.esd not found</sys:String>
+    <sys:String x:Key="Text_StatusProgress">(not done)</sys:String>
+    <!-- End -->
+
+    <!-- MessageINFO -->
+    <sys:String x:Key="Text_ErrorMountISO">Failed to mount ISO.</sys:String>
+    <sys:String x:Key="Text_ErrorCopyISO">Copying not completed.</sys:String>
+    <sys:String x:Key="Text_ErrorCopy">Error copy.</sys:String>
+    <sys:String x:Key="Text_ErrorTitle">Error</sys:String>
+    <!-- End -->
+
+    <!-- all Window info -->
+    <sys:String x:Key="Text_TitleInfoWindowInfo">INFORMATION</sys:String>
+    <sys:String x:Key="Text_TitleInfoWindowInfoError">ERROR</sys:String>
+    <sys:String x:Key="Text_AllInfo">Adding "wimlib" opens up additional application features.\n"wimlib" Download add to application root in directory.</sys:String>
+    <sys:String x:Key="Text_AllInfoOscdimg">Adding "oscdimg" opens up additional application features.\n"oscdimg" Download Windows ADK "Deployment tools",\nor add "oscdimg.exe" to the application root directory.</sys:String>
+    <sys:String x:Key="Text_InfoTitleInfo">Information</sys:String>
+    <!-- End -->
+
+    <!-- Admin -->
+    <sys:String x:Key="Text_Administration">The program is running with administrator privileges.</sys:String>
+    <!-- end -->
+
+    <!-- netfx3 -->
+    <sys:String x:Key="Text_SelectCab">Select the NetFx3 CAB file</sys:String>
+    <!-- End -->
+
+    <!-- Add drivers -->
+    <sys:String x:Key="Text_NoInf">INF not found.</sys:String>
+    <sys:String x:Key="Text_BlockAddDrivers">ADDING DRIVERS...</sys:String>
+    <sys:String x:Key="Content_SelectFolderDrivers">📂 Select</sys:String>
+    <sys:String x:Key="Content_AddDrivers">➕ Add</sys:String>
+    <!-- END -->
+
+    <!-- About -->
+    <sys:String x:Key="Text_YesU">Yes</sys:String>
+    <sys:String x:Key="Text_NoU">No</sys:String>
+    <sys:String x:Key="txt_NoCheckUpdate">Update check disabled</sys:String>
+    <sys:String x:Key="Text_WarningMessage">Warning</sys:String>
+    <sys:String x:Key="Text_NoExeWcw">"wcw_update.exe not found"</sys:String>
+    <sys:String x:Key="Text_NoStartUpdate">Failed to start the update</sys:String>
+    <sys:String x:Key="Text_WarningMessageStartUpdate">The main application will be completely closed to start the update.</sys:String>
+    <sys:String x:Key="Text_AboutProgram">
+        Windows Customize Wizard Beta version\n
+        \n
+        Windows Customize Wizard is a utility for working with Windows images\n
+        and servicing the local operating system environment.\n
+        \n
+        The application allows mounting and processing WIM/ESD images,\n
+        managing Windows components, features, Appx packages, drivers,\n
+        and performing cleanup and optimization operations.\n
+        \n
+        Main features:\n
+        • WIM/ESD image management\n
+        • Local system servicing\n
+        • Component and feature management\n
+        • Appx package management\n
+        • Driver collection and integration\n
+        • Image cleanup and integrity checks\n
+        • DISM-based processing tools\n
+        \n
+        The program is intended for advanced users, testers,\n
+        system administrators, and Windows customization enthusiasts.\n
+        \n
+        Developer: ZaKadrom\n
+        © 2026 ZaKadrom
+    </sys:String>
+    <!-- End -->
+
+    <!-- Help -->
+    <sys:String x:Key="Text_HelpProgram">
+        Windows Customize Wizard Help\n
+        \n
+        Quick start:\n
+        \n
+        1. Select a Windows ISO image.\n
+        2. Mount the required WIM/ESD index.\n
+        3. Open Features, Packages, or Appx sections.\n
+        4. Enable, disable, or remove components.\n
+        5. Save changes to the mounted image.\n
+        6. Unmount the image after completion.\n
+        \n
+        Available tools:\n
+        • Mount and unmount Windows images\n
+        • Local system servicing\n
+        • Component management\n
+        • Appx package control\n
+        • Driver export and integration\n
+        • Image cleanup and optimization\n
+        • Image integrity verification\n
+        • Conversion between WIM and ESD\n
+        \n
+        Important:\n
+        • Run the application as Administrator.\n
+        • Do not close the program during image servicing.\n
+        • Large images may require significant disk space.\n
+        • DISM operations can take a long time depending on image size.\n
+        \n
+        Developer: ZaKadrom\n
+        © 2026 ZaKadrom
+    </sys:String>
+    <!-- End -->
+</ResourceDictionary>

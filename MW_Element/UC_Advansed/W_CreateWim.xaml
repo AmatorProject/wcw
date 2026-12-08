@@ -1,0 +1,575 @@
+﻿<Window x:Class="WindowsCostumizeWizard.MW_Element.UC_Advansed.W_CreateWim"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WindowsCostumizeWizard.MW_Element.UC_Advansed"
+        mc:Ignorable="d" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ResizeMode="NoResize" ShowInTaskbar="True"
+        SizeToContent="WidthAndHeight" WindowStartupLocation="CenterOwner">
+
+    <Grid Width="650">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Name="TitleBorder" Background="{DynamicResource GlobalBorderBackground5}"
+                BorderBrush="{DynamicResource WI_BorderBrush}"
+                BorderThickness="1" Padding="5"
+                MouseLeftButtonDown="Border_MouseLeftButtonDown">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Source="/Resources/WimСreate.png" Width="16"/>
+
+                <TextBlock Text="{DynamicResource Text_TitleCreateWimWimlib}"
+                           Foreground="{DynamicResource GlobalTitleForeground0}"
+                           VerticalAlignment="Center" Margin="5,0"
+                           Grid.Column="1" FontWeight="Bold"/>
+
+                <Button x:Name="btnClose"
+                        Style="{DynamicResource GlobalActionButtonStyleC}"
+                        Content="❌" FontSize="10"
+                        Width="Auto" Grid.Column="2"
+                        Click="Close_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Background="{DynamicResource GlobalBorderBackground2}"
+                BorderBrush="{DynamicResource WI_BorderBrush}"
+                BorderThickness="1"
+                Padding="5" Grid.Row="1">
+
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- SYSTEMS -->
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Text_Sustems}"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource GlobalTitleForeground1}"/>
+
+                        <Border BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                                Background="{DynamicResource GlobalBorderBackground4}"
+                                BorderThickness="1"
+                                Margin="0,5,2.5,0"
+                                Padding="5"
+                                Height="220">
+
+                            <ListView x:Name="SystemDisсList"
+                                      Background="Transparent"
+                                      BorderThickness="0"
+                                      SelectionMode="Single"
+                                      HorizontalContentAlignment="Stretch">
+
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,2.5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <RadioButton GroupName="SystemSelection"
+                                                         IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                         IsEnabled="{Binding CanSelect}"
+                                                         Opacity="{Binding RadioOpacity}"
+                                                         Checked="SystemRadioButton_Checked"
+                                                         VerticalAlignment="Center"/>
+
+                                            <Image Source="{Binding Icon}"
+                                                   Width="32" Height="32"
+                                                   Stretch="Uniform"
+                                                   Grid.Column="1"
+                                                   Margin="5,0"/>
+
+                                            <Grid Grid.Column="2">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding DriveLetter}" FontWeight="Medium"
+                                                               Foreground="{DynamicResource GlobalTitleForeground0}"/>
+
+                                                    <TextBlock Text="{Binding NameDisc}"
+                                                               Foreground="{DynamicResource GlobalTitleForeground1}"
+                                                               Margin="3,0"/>
+
+                                                    <TextBlock Text="{Binding NameSystem, StringFormat='({0})'}"
+                                                               Foreground="{DynamicResource GlobalTitleForeground0}"
+                                                               FontSize="10" VerticalAlignment="Center"/>
+                                                </StackPanel>
+
+                                                <ProgressBar Height="8" Minimum="0" Maximum="100"
+                                                             Value="{Binding DriveUsagePercent}"
+                                                             BorderThickness="1"
+                                                             Grid.Row="1" Margin="0,5"
+                                                             Background="{DynamicResource aaDiskBackground}"
+                                                             BorderBrush="{DynamicResource aaDiskSize}"
+                                                             Foreground="{DynamicResource aaDiskSize}"/>
+
+                                                <TextBlock Text="{Binding SizeAvailableSpace}"
+                                                           Foreground="{DynamicResource GlobalTitleForeground2}"
+                                                           FontSize="10" Grid.Row="2"/>
+                                            </Grid>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- DISKS -->
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{DynamicResource Text_Discs}"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource GlobalTitleForeground1}"/>
+
+                        <Border BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                                Background="{DynamicResource GlobalBorderBackground4}"
+                                BorderThickness="1"
+                                Margin="2.5,5,0,0"
+                                Padding="5"
+                                Height="220">
+
+                            <ListView x:Name="DisсList"
+                                      Grid.Row="1"
+                                      Background="Transparent"
+                                      BorderThickness="0"
+                                      SelectionMode="Single"
+                                      HorizontalContentAlignment="Stretch">
+
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,2.5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <RadioButton x:Name="rbDiscSell"
+                                                         GroupName="TargetSelection"
+                                                         IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                         IsEnabled="{Binding CanSelect}"
+                                                         Opacity="{Binding RadioOpacity}"
+                                                         Checked="TargetRadioButton_Checked"
+                                                         VerticalAlignment="Center"/>
+
+                                            <Image Source="{Binding Icon}"
+                                                   Width="32" Height="32"
+                                                   Stretch="Uniform"
+                                                   Grid.Column="1"
+                                                   Margin="5,0"/>
+
+                                            <Grid Grid.Column="2">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding DriveLetter}" FontWeight="Medium"
+                                                               Foreground="{DynamicResource GlobalTitleForeground0}"/>
+
+                                                    <TextBlock Text="{Binding NameDisc}"
+                                                               Foreground="{DynamicResource GlobalTitleForeground1}"
+                                                               Margin="3,0,0,0"/>
+                                                </StackPanel>
+
+                                                <ProgressBar Height="8" Minimum="0" Maximum="100"
+                                                             Value="{Binding DriveUsagePercent}"
+                                                             BorderThickness="1"
+                                                             Grid.Row="1" Margin="0,5"
+                                                             Background="{DynamicResource aaDiskBackground}"
+                                                             BorderBrush="{DynamicResource aaDiskSize}"
+                                                             Foreground="{DynamicResource aaDiskSize}"/>
+
+                                                <TextBlock Text="{Binding SizeAvailableSpace}"
+                                                           Foreground="{DynamicResource GlobalTitleForeground2}"
+                                                           FontSize="10" Grid.Row="2"
+                                                           HorizontalAlignment="Center"/>
+                                            </Grid>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="SelectIndexName" Text="{DynamicResource Text_NameIndex}"
+                               Foreground="{DynamicResource GlobalTitleForeground3}"
+                               Margin="0,0,5,0" VerticalAlignment="Center"
+                               HorizontalAlignment="Right"
+                               FontWeight="Bold"/>
+
+                    <TextBox x:Name="IndexName" FontWeight="Medium"
+                             Grid.Column="1" Background="LightGray"
+                             IsEnabled="False"/>
+                </Grid>
+
+                <TabControl x:Name="MethodTabs"
+                            SelectionChanged="TabControl_SelectionChanged"
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource GlobalBorderBrush0}">
+
+                    <TabControl.Template>
+                        <ControlTemplate TargetType="{x:Type TabControl}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <UniformGrid Columns="3" IsItemsHost="True"/>
+
+                                <ContentPresenter Grid.Row="1" ContentSource="SelectedContent"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </TabControl.Template>
+
+                    <TabControl.ItemContainerStyle>
+                        <Style TargetType="{x:Type TabItem}">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type TabItem}">
+                                        <Border x:Name="TabBackground"
+                                                Background="Gray"
+                                                Padding="3"
+                                                BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                                                BorderThickness="1">
+
+                                            <ContentPresenter x:Name="HeaderPresenter"
+                                                              ContentSource="Header"
+                                                              HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"
+                                                              Opacity="0.5"/>
+                                        </Border>
+
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="HeaderPresenter"
+                                                        Property="Opacity"
+                                                        Value="1"/> 
+                                                <Setter TargetName="TabBackground"
+                                                        Property="Background"
+                                                        Value="{DynamicResource GlobalBorderBackground3}"/>
+                                            </Trigger>
+
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="HeaderPresenter"
+                                                        Property="Opacity"
+                                                        Value="1"/>
+                                                <Setter TargetName="TabBackground"
+                                                        Property="Background"
+                                                        Value="{DynamicResource GlobalBorderBackground4}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TabControl.ItemContainerStyle>
+
+                    <!-- Вкладка Dism -->
+                    <TabItem Header="Dism" x:Name="tiDism"
+                             Foreground="{DynamicResource GlobalTitleForeground1}"
+                             FontWeight="Bold">
+                        
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="{DynamicResource Text_WarningSystem}"
+                                       Foreground="{DynamicResource GlobalTitleForeground5}" FontSize="14"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="Medium" Margin="0,5"/>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="180"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                                        Background="{DynamicResource GlobalBorderBackground3}"
+                                        BorderThickness="1" Padding="5"
+                                        Height="150">
+
+                                    <TextBox Foreground="{DynamicResource GlobalTitleForeground1}" x:Name="ConsoleInfoDism"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             FontSize="10"
+                                             IsReadOnly="True"
+                                             VerticalScrollBarVisibility="Auto"
+                                             HorizontalScrollBarVisibility="Auto"/>
+                                </Border>
+
+                                <Grid Grid.Column="1" Margin="5,0,0,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{StaticResource Text_Compress}"
+                                               Foreground="{DynamicResource GlobalTitleForeground3}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+
+                                    <StackPanel Name="spCompress"
+                                                Orientation="Horizontal"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Center"
+                                                Grid.Row="1" Margin="0,5">
+
+                                        <RadioButton x:Name="rbDismFast"
+                                                     Content="fast"
+                                                     Foreground="{DynamicResource GlobalTitleForeground1}"/>
+
+                                        <RadioButton x:Name="rbDismMax"
+                                                     Content="max"
+                                                     Foreground="{DynamicResource GlobalTitleForeground1}"
+                                                     IsChecked="True"
+                                                     Margin="5,0"/>
+
+                                        <RadioButton x:Name="rbDismRecovery"
+                                                     Content="recovery"
+                                                     Foreground="{DynamicResource GlobalTitleForeground1}"/>
+                                    </StackPanel>
+
+                                    <Button x:Name="btnCreateDism"
+                                            Style="{DynamicResource GlobalActionButtonStyle}"
+                                            Content="{DynamicResource Content_CreateWim}" 
+                                            Width="Auto" Height="Auto"
+                                            IsEnabled="False" Margin="0,0,0,2.5"
+                                            Grid.Row="2"
+                                            Click="CreateImageDism_Click"/>
+
+                                    <Button x:Name="btnStopDism"
+                                            Style="{DynamicResource GlobalActionButtonStyle}"
+                                            Content="{DynamicResource Content_ConsoleStop}" 
+                                            Width="Auto" Height="Auto"
+                                            Margin="0,2.5,0,0" IsEnabled="False"
+                                            Grid.Row="3" Click="btnStopDism_Click"/>
+                                </Grid>
+                            </Grid>
+
+                            <TextBlock Text="{DynamicResource Text_Warning}"
+                                       Foreground="#FFC98B26" FontSize="14"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="Bold" Margin="0,5"
+                                       Grid.Row="2"/>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Для локальної системи -->
+                    <TabItem Header="Local System" x:Name="tiWinRE"
+                             Foreground="{DynamicResource GlobalTitleForeground1}"
+                             FontWeight="Bold">
+
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="{DynamicResource Text_WarningLocalSystem}"
+                                       Foreground="{DynamicResource GlobalTitleForeground5}" FontSize="14"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="Medium" Margin="0,5"/>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="180"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                                        Background="{DynamicResource GlobalBorderBackground3}"
+                                        BorderThickness="1" Padding="5"
+                                        Height="150">
+
+                                    <TextBlock Foreground="{DynamicResource GlobalTitleForeground1}" x:Name="ConsoleInfoDism0"
+                                               Background="Transparent"
+                                               FontSize="10"
+                                               TextWrapping="Wrap"/>
+                                </Border>
+
+                                <Grid Grid.Column="1" Margin="5,0,0,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <ComboBox x:Name="cbDrives"
+                                              HorizontalAlignment="Stretch"
+                                              DisplayMemberPath="DisplayName"
+                                              SelectedValuePath="RootDirectory"
+                                              Margin="0,0,0,2.5"
+                                              FontStyle="Italic"
+                                              FontSize="10"
+                                              FontWeight="Medium"/>
+
+                                    <Button x:Name="btnCopyBat"
+                                            Style="{DynamicResource GlobalActionButtonStyle}"
+                                            Content="{DynamicResource Content_CopyBat}" 
+                                            Width="Auto" Height="Auto"
+                                            Margin="0,2.5"
+                                            Grid.Row="1"
+                                            Click="CopyFiles_Click"/>
+
+                                    <Button x:Name="btnRestartWinRE"
+                                            Style="{DynamicResource GlobalActionButtonStyle}"
+                                            Content="{DynamicResource Content_WinRE}" 
+                                            Width="Auto" Height="Auto"
+                                            Margin="0,2.5,0,0" Grid.Row="2"
+                                            IsEnabled="False"
+                                            Click="RestartWinRE_Click"/>
+                                </Grid>
+                            </Grid>
+
+                            <TextBlock x:Name="tbCopyInfo"
+                                       Text="{DynamicResource Text_WarningPC}"
+                                       Foreground="#FFC98B26" FontSize="14"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="Bold" Margin="0,5"
+                                       Grid.Row="2"/>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Вкладка Wimlib -->
+                    <TabItem Header="Wimlib" x:Name="tiWimlib"
+                             IsEnabled="False" Opacity="0.5"
+                             Foreground="{DynamicResource GlobalTitleForeground1}"
+                             FontWeight="Bold">
+                        
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="{DynamicResource Text_WimlibCreate}"
+                                       Foreground="{DynamicResource GlobalTitleForeground5}" FontSize="14"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="Medium" Margin="0,5"/>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="180"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border BorderBrush="{DynamicResource GlobalBorderBrush0}"
+                                        Background="{DynamicResource GlobalBorderBackground3}"
+                                        BorderThickness="1" Padding="5"
+                                        Height="150" Grid.Row="1">
+
+                                    <TextBox x:Name="ConsoleInfoWimlib"
+                                             Background="Transparent"
+                                             Foreground="{DynamicResource GlobalTitleForeground1}"
+                                             BorderThickness="0"
+                                             IsReadOnly="True"
+                                             FontSize="10"
+                                             VerticalScrollBarVisibility="Auto"
+                                             HorizontalScrollBarVisibility="Auto"/>
+                                </Border>
+
+                                <Grid Grid.Column="1" Margin="5,0,0,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{StaticResource Text_Compress}"
+                                               Foreground="{DynamicResource GlobalTitleForeground3}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+
+                                    <StackPanel Orientation="Horizontal"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Center"
+                                                Grid.Row="1" Margin="0,5">
+
+                                        <RadioButton x:Name="rbWimlibExpress"
+                                                     Content="express"
+                                                     Foreground="{DynamicResource GlobalTitleForeground1}"/>
+
+                                        <RadioButton x:Name="rbWimlibLzx" Content="lzx"
+                                                     Foreground="{DynamicResource GlobalTitleForeground1}"
+                                                     IsChecked="True"
+                                                     Margin="5,0"/>
+
+                                        <RadioButton x:Name="rbWimlibLzms"
+                                                     Content="lzms"
+                                                     Foreground="{DynamicResource GlobalTitleForeground1}"/>
+                                    </StackPanel>
+
+                                    <Button x:Name="btnCreateWimlib"
+                                            Style="{DynamicResource GlobalActionButtonStyle}"
+                                            Content="{DynamicResource Content_CreateWim}" 
+                                            Width="Auto" Height="Auto"  Grid.Row="2"
+                                            IsEnabled="False" Margin="0,0,0,2.5"
+                                            Click="CreateImageWimlib_Click"/>
+
+                                    <Button x:Name="btnStopWimlib"
+                                            Style="{DynamicResource GlobalActionButtonStyle}"
+                                            Content="{DynamicResource Content_ConsoleStop}" 
+                                            Width="Auto" Height="Auto"
+                                            Grid.Row="3"
+                                            IsEnabled="False" Margin="0,2.5,0,0"
+                                            Click="StopWimlib_Click"/>
+                                </Grid>
+                            </Grid>
+
+                            <TextBlock Text="{DynamicResource Text_Warning}"
+                                       Foreground="#FFC98B26" FontSize="14"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="Bold" Grid.Row="2"
+                                       Margin="0,5"/>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

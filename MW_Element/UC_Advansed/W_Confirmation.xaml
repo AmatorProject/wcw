@@ -1,0 +1,97 @@
+﻿<Window x:Class="WindowsCostumizeWizard.MW_Element.UC_Advansed.W_Confirmation"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WindowsCostumizeWizard.MW_Element.UC_Advansed"
+        mc:Ignorable="d" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ResizeMode="NoResize" ShowInTaskbar="True"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner">
+    
+    <Border Name="TitleBorder" Background="{DynamicResource GlobalBorderBackground2}"
+            BorderBrush="{DynamicResource WI_BorderBrush}"
+            BorderThickness="1" Padding="5"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+
+            <Border Background="{DynamicResource GlobalBorderBackground0}"
+                    BorderBrush="{DynamicResource GlobalBorderBrush1}"
+                    BorderThickness="1"
+                    Padding="5" >
+                
+                <TextBlock Text="{DynamicResource Text_Wim1}"
+                       Foreground="{DynamicResource GlobalTitleForeground0}"
+                       HorizontalAlignment="Center"
+                       FontWeight="Bold"/>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="5,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Stretch">
+
+                    <TextBlock Text="{DynamicResource Text_Wim2}"
+                               HorizontalAlignment="Right"
+                               Foreground="{DynamicResource GlobalTitleForeground1}"/>
+
+                    <TextBlock Text="{DynamicResource Text_Wim3}"
+                               HorizontalAlignment="Right"
+                               Margin="0,5"
+                               Foreground="{DynamicResource GlobalTitleForeground1}"/>
+
+                    <TextBlock Text="{DynamicResource Text_Wim4}"
+                               HorizontalAlignment="Right"
+                               Foreground="{DynamicResource GlobalTitleForeground1}"/>
+                </StackPanel>
+
+                <Border Height="Auto" Width="2" Margin="5,0"
+                        Background="{DynamicResource GlobalBorderBackground0}"
+                        Grid.Column="1"/>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock x:Name="wimIn"
+                               Foreground="{DynamicResource GlobalTitleForeground2}"
+                               FontWeight="Bold"/>
+
+                    <TextBlock x:Name="WimEdit"
+                               Foreground="{DynamicResource GlobalTitleForeground2}"
+                               FontWeight="Bold"
+                               Margin="0,5"/>
+
+                    <TextBlock x:Name="wimOut"
+                               Foreground="{DynamicResource GlobalTitleForeground2}"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                    
+                <Button Style="{DynamicResource GlobalActionButtonStyle}"
+                        Content="{DynamicResource Content_CreateII}"
+                        Margin="0,0,2.5,0"
+                        Click="Create_Click"/>
+
+                <Button Style="{DynamicResource GlobalActionButtonStyle}"
+                        Content="{DynamicResource cont_Back}"
+                        Grid.Column="1" Margin="2.5,0,0,0"
+                        Click="Close_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

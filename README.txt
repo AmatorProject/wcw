@@ -1,3 +1,5 @@
-«Цей проєкт перенесено на іншу сторінку.» https://github.com/AmatorProject/wcw
+Цей проєкт перенесено на іншу сторінку:
+https://github.com/AmatorProject/wcw
 
-«This project has been moved to another page.» https://github.com/AmatorProject/wcw
+This project has been moved to another page:
+https://github.com/AmatorProject/wcw

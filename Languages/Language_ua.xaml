@@ -63,7 +63,6 @@
     <sys:String x:Key="Content_CloseProgram">❌ Закрити</sys:String>
     <sys:String x:Key="Content_OpenProgram">▶️ Продовжити</sys:String>
     <sys:String x:Key="Content_ImageCheck">🛠️ Ремонт</sys:String>
-    <sys:String x:Key="Text_FolderWimWindow">Папка InstallWIM не порожня.\nРобота програми буде припинена.</sys:String>
     <sys:String x:Key="Text_TitleInfoWindowAttention">УВАГА!</sys:String>
     <sys:String x:Key="Text_StartInfoFolder">Для роботи з образами потрібно від 40 ГБ вільного місця!</sys:String>
     <sys:String x:Key="Text_Language">English</sys:String>
@@ -103,7 +102,7 @@
     <sys:String x:Key="Text_ISOImage">Образ ISO</sys:String>
     <sys:String x:Key="Text_BlockUnmount">демонтувати iso...</sys:String>
     <sys:String x:Key="Text_BlockMount">монтувати iso...</sys:String>
-    <sys:String x:Key="Text_WimNotFoundMessage">Файл install.wim / install.esd не знайдено.\nОбраз розпаковано частково або має нестандартну структуру.</sys:String>
+    <sys:String x:Key="Text_WimNotFoundMessage">Файл install.wim або install.esd не знайдено.\nОбраз розпаковано частково або має нестандартну структуру.</sys:String>
     <sys:String x:Key="Text_WimNotFoundTitle">УВАГА</sys:String>
     <sys:String x:Key="Text_DetectESD">Виявлено образ install.esd.\nПотрібна конвертація</sys:String>
 
@@ -194,7 +193,7 @@
     <sys:String x:Key="Text_SelectFolderCreateWim">📂 Вибрати</sys:String>
     <sys:String x:Key="Text_SelFolderCreateWIM">Вибрати місце для створення instsll.wim</sys:String>
     <sys:String x:Key="Text_Warning">❗При створенні образу не користуватися системою.❗</sys:String>
-    <sys:String x:Key="Text_WarningPC">❗При створенні образу не не вимикайте ПК.❗</sys:String>
+    <sys:String x:Key="Text_WarningPC">❗При створенні образу не вимикайте ПК.❗</sys:String>
     <sys:String x:Key="Text_WarningSystem">Локальна система не доступна для захоплення.</sys:String>
     <sys:String x:Key="Text_WarningLocalSystem">Як захопити образ у режимі відновлення.</sys:String>
     <sys:String x:Key="Text_WimlibCreate">"wimlib" захоплює образи онлайн-, так і в офлайн-режимі.</sys:String>
@@ -214,7 +213,7 @@
     <!-- End -->
 
     <!-- Window Create WIM -->
-    <sys:String x:Key="Text_TitleCreateWimWimlib">Захоплення образу системи (wimlib)</sys:String>
+    <sys:String x:Key="Text_TitleCreateWim">Захоплення образу системи</sys:String>
     <sys:String x:Key="Text_Sustems">системи</sys:String>
     <sys:String x:Key="Text_Discs">диски</sys:String>
     <sys:String x:Key="Text_NameIndex">ВКАЖІТЬ НАЗВУ РЕДАКЦІЇ ДЛЯ "install.wim" ОБРАЗУ:</sys:String>
@@ -225,6 +224,14 @@
     <sys:String x:Key="Content_ConsoleStop">❌ Стоп</sys:String>
     <sys:String x:Key="Content_CopyBat">💾 Копібвати BAT</sys:String>
     <sys:String x:Key="Text_Compress">Стискання</sys:String>
+    <sys:String x:Key="Text_BatFiles">Файл BAT</sys:String>
+    <sys:String x:Key="Text_InstructionBat">
+        Копіювати bat до вибраного не системного диску.\n
+        Вибрати диск та копіювати bat файл.\n
+        Завантажити в режим відновлення (WinRE)\n
+        з USB-флешки, або з системи.\n
+        Викликати консоль і запустити bs_ua.bat, або bs_en.bat.
+    </sys:String>
     <sys:String x:Key="Content_WinRE">🛠️ Старт WinRE</sys:String>
     <sys:String x:Key="Text_Wim1">Інформація про Wim</sys:String>
     <sys:String x:Key="Text_Wim2">Звідки</sys:String>

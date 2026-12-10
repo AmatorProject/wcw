@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using WindowsCostumizeWizard.MW_Element.UC_Advansed.Models;
 using WindowsCostumizeWizard.Windowinfo;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace WindowsCostumizeWizard.MW_Element.UC_Advansed
 {
@@ -17,12 +18,14 @@ namespace WindowsCostumizeWizard.MW_Element.UC_Advansed
         private int dismProgressLineStart = -1;
         private ResourceDictionary RES => System.Windows.Application.Current.Resources;
         private WindowsSystemModel selectedSystem;
-        public W_CreateWim()
+        public string txtInstruction { set; get; }
+
+        public W_CreateWim(string text = "")
         {
             InitializeComponent();
-
+            txtInstructionBat.Text = (RES["Text_InstructionBat"] as string).Replace("\\n", "\n");
+            DataContext = this;
             ContentRendered += W_CreateWim_ContentRendered;
-
             string wimlibPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wimlib", "wimlib-imagex.exe");
 
             if (File.Exists(wimlibPath))
@@ -122,7 +125,7 @@ namespace WindowsCostumizeWizard.MW_Element.UC_Advansed
 
             if (SystemDisсList.ItemsSource == null)
                 return;
-                        
+
             foreach (WindowsSystemModel system in SystemDisсList.Items)
             {
                 system.IsSelected = false;
@@ -130,7 +133,7 @@ namespace WindowsCostumizeWizard.MW_Element.UC_Advansed
                 if (system.IsLocalSystem)
                     system.CanSelect = tiWimlib.IsSelected;
             }
-                        
+
             foreach (DriveInfoModel disk in DisсList.Items)
             {
                 disk.IsSelected = false;
@@ -291,7 +294,7 @@ namespace WindowsCostumizeWizard.MW_Element.UC_Advansed
                         ConsoleInfoDism.SelectedText = line;
                     }
                 }
-                else if (string.IsNullOrWhiteSpace(line) &&  dismProgressLineStart >= 0)
+                else if (string.IsNullOrWhiteSpace(line) && dismProgressLineStart >= 0)
                 {
                     return;
                 }
@@ -494,13 +497,13 @@ namespace WindowsCostumizeWizard.MW_Element.UC_Advansed
             try
             {
                 int exitCode = await WimLibManager.CaptureAsync(sourceDrive, outputFile, edition, compression, line =>
+                {
+                    Dispatcher.Invoke(() =>
                     {
-                        Dispatcher.Invoke(() =>
-                        {
-                            ConsoleInfoWimlib.AppendText(line + Environment.NewLine);
-                            ConsoleInfoWimlib.ScrollToEnd();
-                        });
+                        ConsoleInfoWimlib.AppendText(line + Environment.NewLine);
+                        ConsoleInfoWimlib.ScrollToEnd();
                     });
+                });
             }
             catch (Exception ex)
             {
@@ -547,7 +550,6 @@ namespace WindowsCostumizeWizard.MW_Element.UC_Advansed
 
                         process.Start();
                         process.WaitForExit();
-
                         return process.ExitCode;
                     }
                 });

@@ -37,7 +37,7 @@
                     </Style>
                 </TextBlock.Resources>
 
-                <Hyperlink NavigateUri="https://github.com/zakadrom-prog/WindowsCostumizeWizard/releases"
+                <Hyperlink NavigateUri="https://github.com/AmatorProject/wcw/releases"
                            RequestNavigate="Hyperlink_RequestNavigate"
                            FontStyle="Italic">
                     <Run Text="{DynamicResource Link_UpdateProgram}"/>

@@ -59,7 +59,7 @@
                         </Style>
                     </TextBlock.Resources>
                     
-                    <Hyperlink NavigateUri="https://github.com/zakadrom-prog/WindowsCostumizeWizard.git"
+                    <Hyperlink NavigateUri="https://github.com/AmatorProject/wcw.git"
                                RequestNavigate="Hyperlink_RequestNavigate"
                                FontStyle="Italic">
                         <Run Text="{DynamicResource Link_SiteProject}"/>
@@ -105,7 +105,7 @@
                                  Foreground="{DynamicResource GlobalTitleForeground1}"
                                  Margin="5,0" Grid.Column="1"
                                  Click="EnableUpdates_Click"/>
-                    
+
                     <RadioButton x:Name="rbDisableUpdate"
                                  Content="{DynamicResource Text_NoU}"
                                  VerticalAlignment="Center"
@@ -148,7 +148,7 @@
                         </Style>
                     </TextBlock.Resources>
                     
-                    <Hyperlink NavigateUri="https://github.com/zakadrom-prog/WindowsCostumizeWizard/releases"
+                    <Hyperlink NavigateUri="https://github.com/AmatorProject/wcw/releases"
                                RequestNavigate="Hyperlink_RequestNavigate"
                                FontStyle="Italic">
                         <Run Text="{DynamicResource Link_UpdateProgram}"/>

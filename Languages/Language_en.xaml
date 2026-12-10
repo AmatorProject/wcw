@@ -63,7 +63,6 @@
     <sys:String x:Key="Content_CloseProgram">❌ Close</sys:String>
     <sys:String x:Key="Content_OpenProgram">▶️ Continue</sys:String>
     <sys:String x:Key="Content_ImageCheck">🛠️ Repair</sys:String>
-    <sys:String x:Key="Text_FolderWimWindow">The InstallWIM folder is not empty.\nThe application will be terminated.</sys:String>
     <sys:String x:Key="Text_TitleInfoWindowAttention">WARNING!</sys:String>
     <sys:String x:Key="Text_StartInfoFolder">At least 40 GB of free space is required to work with images!</sys:String>
     <sys:String x:Key="Text_Language">Українська</sys:String>
@@ -103,7 +102,7 @@
     <sys:String x:Key="Text_ISOImage">ISO Image</sys:String>
     <sys:String x:Key="Text_BlockUnmount">unmount ISO...</sys:String>
     <sys:String x:Key="Text_BlockMount">mount ISO...</sys:String>
-    <sys:String x:Key="Text_WimNotFoundMessage">The file install.wim / install.esd was not found.\nThe image is partially unpacked or has a non-standard structure.</sys:String>
+    <sys:String x:Key="Text_WimNotFoundMessage">The file install.wim/install.esd was not found.\nThe image is partially unpacked or has a non-standard structure.</sys:String>
     <sys:String x:Key="Text_WimNotFoundTitle">WARNING</sys:String>
     <sys:String x:Key="Text_DetectESD">Image install.esd detected.\nConversion required</sys:String>
 
@@ -214,7 +213,7 @@
     <!-- End -->
 
     <!-- WIMLIB Window -->
-    <sys:String x:Key="Text_TitleCreateWimWimlib">Creating a System Image Using (wimlib)</sys:String>
+    <sys:String x:Key="Text_TitleCreateWim">Capturing a System Image</sys:String>
     <sys:String x:Key="Text_Sustems">systems</sys:String>
     <sys:String x:Key="Text_Discs">disks</sys:String>
     <sys:String x:Key="Text_NameIndex">SPECIFY THE EDITION NAME FOR THE "install.wim" IMAGE:</sys:String>
@@ -225,6 +224,13 @@
     <sys:String x:Key="Content_ConsoleStop">❌ Stop</sys:String>
     <sys:String x:Key="Content_CopyBat">💾 Copy BAT</sys:String>
     <sys:String x:Key="Text_Compress">Compress</sys:String>
+    <sys:String x:Key="Text_BatFiles">BAT files</sys:String>
+    <sys:String x:Key="Text_InstructionBat">
+        Copy the .bat file to a non-system disk of your choice.\n
+        Boot into Recovery Mode (WinRE)\n
+        from a USB flash drive or from the system itself.\n
+        Open the console and run bs_ua.bat or bs_en.bat.
+    </sys:String>
     <sys:String x:Key="Content_WinRE">🛠️ Start WinRE</sys:String>
     <sys:String x:Key="Text_Wim1">Wim info</sys:String>
     <sys:String x:Key="Text_Wim2">From where__</sys:String>
